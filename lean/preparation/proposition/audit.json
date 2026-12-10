@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero coefficient is fixed by the offset, and the coefficient at degree one fixes the initial term.",
+      "clause": "normalization",
+      "conclusion": "These two equalities select the normalized branch of the generating function used by the coefficient claim.",
+      "definitions": "A(0) denotes the constant coefficient, and [x]A(x) denotes the coefficient at degree one. The sum labels each positive-degree coefficient a(n).",
+      "dependencies": "The NAME and FORMULA (1) give the defining equations, and OFFSET and EXAMPLE specify the normalized series.",
+      "hypotheses": "The offset and displayed initial term give constant coefficient zero and linear coefficient one for A.",
+      "nonvacuity": "The existence conjunct supplies an actual series subject to both normalization equations.",
+      "quantifiers": "The predicate is defined for a rational formal power series A, which is bound separately in both conjuncts of the target.",
+      "scope_and_credit": "The normalization follows OEIS A378258 and is encoded by the shared TrureTuring predicate IsGF.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first equation forces B to have constant term zero and linear coefficient one once A is normalized.",
+      "clause": "generating-equations",
+      "conclusion": "The predicate imposes A equals B plus five times A squared and B composed with A minus A squared equals x.",
+      "definitions": "PowerSeries.subst takes the inner series A minus A squared first and the outer series B second. PowerSeries.X represents x.",
+      "dependencies": "The two equations occur in NAME, FORMULA (1) and EXAMPLE and coincide with the fixed upstream IsGF definition.",
+      "hypotheses": "The constant term of the inner series vanishes by the normalization of A, ensuring formal substitution is defined.",
+      "nonvacuity": "The target explicitly requires a normalized A admitting a B that satisfies both equations together.",
+      "quantifiers": "For each normalized A, a single existentially bound rational series B must satisfy both equalities.",
+      "scope_and_credit": "The equations are Hanna’s definition of the sequence. TrureTuring formalizes that same system in IsGF.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is a full formal power series with the degree-zero and degree-one coefficients fixed.",
+      "clause": "existence",
+      "conclusion": "The first conjunct makes the normalized series in the OEIS definition explicit as an existence obligation.",
+      "definitions": "A witness satisfies the complete predicate, including both normalization equalities and its own witness B.",
+      "dependencies": "The source uses the normalized series in FORMULA (1) and EXAMPLE, and the fixed claim includes its existence.",
+      "hypotheses": "Existence is an unconditional obligation of the formal target for the specified generating system.",
+      "nonvacuity": "The fixed upstream result gives the existence conjunct directly and thus discharges the nonvacuity requirement.",
+      "quantifiers": "The first conjunct independently quantifies existentially over A in PowerSeries ℚ.",
+      "scope_and_credit": "Hanna gives the sequence definition. Explicit existence is part of the Lean formalization of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero and one are outside the residue condition. The degree-one coefficient is one, and degree two is included.",
+      "clause": "universal-index",
+      "conclusion": "Every eligible pair of series and index must admit an integer coefficient with both required residue exclusions.",
+      "definitions": "The index n is the degree of a coefficient in A and its natural-number bound is expressed by 1 < n.",
+      "dependencies": "The strict bound comes from COMMENTS item 2 and the fixed modulo-six claim uses the same natural-number quantifier.",
+      "hypotheses": "Both the full normalized-series predicate and the strict lower bound precede the coefficient obligation.",
+      "nonvacuity": "The existential conjunct supplies a series to which the universal clause applies, starting at degree two.",
+      "quantifiers": "The target quantifies over all rational A satisfying the generating predicate and all natural n greater than one.",
+      "scope_and_credit": "The original index range belongs to Hanna’s second conjecture. The upstream theorem covers the full unbounded range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement allows negative integer coefficients and uses the standard residue representative for the positive modulus six.",
+      "clause": "integer-coefficient",
+      "conclusion": "The same integer z realizes a(n) in the rational series and is the object of both remainder comparisons.",
+      "definitions": "PowerSeries.coeff n A is a rational coefficient, and equality with the rational cast of z expresses its integrality.",
+      "dependencies": "The source displays an integer sequence, and the fixed claim has the same integer witness and rational coefficient equality.",
+      "hypotheses": "The integer witness is required for every normalized A satisfying both equations and every natural n greater than one.",
+      "nonvacuity": "The witness is provided by the fixed theorem for every eligible pair, so the congruences have integer operands.",
+      "quantifiers": "For each eligible A and n, an integer z is quantified after the universally quantified series and index.",
+      "scope_and_credit": "Hanna’s condition concerns sequence coefficients. The cast equality is the formal expression of their integer values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exclusions apply from degree two onward without a cutoff, including for coefficients that are negative.",
+      "clause": "residue-exclusions",
+      "conclusion": "The proposition requires two simultaneous inequalities, excluding both residue one and residue five modulo six.",
+      "definitions": "For the positive modulus six, equality of the integer remainder to one or five expresses congruence to the respective residue.",
+      "dependencies": "The displayed exclusions match the literal text of COMMENTS item 2 and the conjunction in the fixed Lean claim.",
+      "hypotheses": "The comparisons follow the coefficient equality that identifies z with the rational coefficient at the chosen degree.",
+      "nonvacuity": "Existence supplies a normalized series and the integer witness supplies a residue value at each eligible coefficient.",
+      "quantifiers": "Both residue comparisons apply to the same z for every normalized A and each natural n greater than one.",
+      "scope_and_credit": "Paul D. Hanna proposed both exclusions. TrureTuring’s fixed modulo-six result proves their conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "90156956eb32773e5649a8b862159430498a0337c624bb0e5c15670bd71f29a4",
+  "repository": "lean4human/L4H-20261210-100736-A8B0-oeis-a378258-hanna-mod-six",
+  "reviewer_operation": "site-review-uJ054Bs2nbHpeKlAMtUsjI5RRUnI58Kc2ORjmBWa2SU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the normalization from OFFSET and EXAMPLE, the coefficient indexing and both equations from NAME and FORMULA (1), and both residue exclusions with the strict index bound from COMMENTS item 2. The offset and example specify the normalized branch. In degree n at least two, substitution after eliminating B contributes a(n) once from the inner coefficient and once from the outer coefficient, while the other contributions use lower coefficients. Thus over the rationals the defining system determines at most one normalized series, and the explicit existence conjunct ensures that the universal coefficient statement applies to the intended series. The audit also accounts for the rational-to-integer witness, the orientation of formal substitution and the distinction between the two separate conjectures.",
+  "source_digest": "11ab1d03b010e72a68bc6d68cce69c32f02115bf08adf4730ada195aa360e28c",
+  "target_id": "proposition"
+}

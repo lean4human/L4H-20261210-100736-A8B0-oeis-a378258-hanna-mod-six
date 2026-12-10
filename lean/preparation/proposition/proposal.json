@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Call a series $A(x)\\in\\mathbb{Q}[[x]]$ normalized if $A(0)=0$ and $[x]A(x)=1$. Consider the normalized series $A(x)=\\sum_{n\\ge 1}a(n)x^n$ for which there is a series $B(x)\\in\\mathbb{Q}[[x]]$ satisfying both equations.",
+      "id": "normalization",
+      "lean_fragment": "def hannaA378258IsGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 0 ∧ PowerSeries.coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which there is a series $B(x)\\in\\mathbb{Q}[[x]]$ satisfying both equations.\n\n$$\nA(x)=B(x)+5A(x)^2,\\qquad B\\bigl(A(x)-A(x)^2\\bigr)=x.\n$$",
+      "id": "generating-equations",
+      "lean_fragment": "∃ B : PowerSeries ℚ, A = B + 5 * A ^ 2 ∧\n      PowerSeries.subst (A - A ^ 2) B = PowerSeries.X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that such an $A$ exists and that,",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, hannaA378258IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such $A$ and every natural number $n>1$",
+      "id": "universal-index",
+      "lean_fragment": "∀ A : PowerSeries ℚ, hannaA378258IsGF A → ∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the coefficient $a(n)$ is an integer and satisfies both exclusions.",
+      "id": "integer-coefficient",
+      "lean_fragment": "∃ z : ℤ, PowerSeries.coeff n A = (z : ℚ) ∧ z % 6 ≠ 1 ∧ z % 6 ≠ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)\\not\\equiv 1\\pmod{6},\\qquad a(n)\\not\\equiv 5\\pmod{6}.\n$$",
+      "id": "residue-exclusions",
+      "lean_fragment": "z % 6 ≠ 1 ∧ z % 6 ≠ 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1f0422404884a214b650b59a3a90ab1da3fc922",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives the normalized system a solution and expresses both exclusions for every qualified series at every natural degree greater than one, with an integer witness for its rational coefficient.",
+      "credit": "Paul D. Hanna posed the conjecture as COMMENTS item 2 in OEIS A378258, whose entry is dated December 3, 2024. The fixed TrureTuring theorem supplies the complete formal proof.",
+      "motivation": "Hanna asks which residues can occur among the later coefficients of an implicitly defined generating function. The conjecture excludes residues one and five modulo six.",
+      "statement": "Call a series $A(x)\\in\\mathbb{Q}[[x]]$ normalized if $A(0)=0$ and $[x]A(x)=1$. Consider the normalized series $A(x)=\\sum_{n\\ge 1}a(n)x^n$ for which there is a series $B(x)\\in\\mathbb{Q}[[x]]$ satisfying both equations.\n\n$$\nA(x)=B(x)+5A(x)^2,\\qquad B\\bigl(A(x)-A(x)^2\\bigr)=x.\n$$\n\nProve that such an $A$ exists and that, for every such $A$ and every natural number $n>1$, the coefficient $a(n)$ is an integer and satisfies both exclusions.\n\n$$\na(n)\\not\\equiv 1\\pmod{6},\\qquad a(n)\\not\\equiv 5\\pmod{6}.\n$$",
+      "title": "Hanna’s modulo 6 conjecture for OEIS A378258"
+    },
+    "zh": {
+      "contribution": "形式命题要求归一化方程组有解，并对每个满足方程组的级数和每个大于 1 的自然数下标给出同一个系数整数见证及两个余数排除。",
+      "credit": "Paul D. Hanna 在 OEIS A378258 的 COMMENTS 第二条提出该猜想，条目日期为 2024 年 12 月 3 日。完整形式证明见 TrureTuring 的固定声明。",
+      "motivation": "Hanna 研究由隐式生成方程确定的数列。第二条猜想要求从第二项起同时排除模 6 的余数 1 和 5。",
+      "statement": "称 $A(x)\\in\\mathbb{Q}[[x]]$ 为归一化级数，如果 $A(0)=0$ 且 $[x]A(x)=1$。对归一化级数 $A(x)=\\sum_{n\\ge 1}a(n)x^n$，要求存在 $B(x)\\in\\mathbb{Q}[[x]]$ 同时满足以下两个等式。\n\n$$\nA(x)=B(x)+5A(x)^2,\\qquad B\\bigl(A(x)-A(x)^2\\bigr)=x.\n$$\n\n证明这样的 $A$ 存在，且对每个这样的 $A$ 和每个自然数 $n>1$，系数 $a(n)$ 都是整数，并满足\n\n$$\na(n)\\not\\equiv 1\\pmod{6},\\qquad a(n)\\not\\equiv 5\\pmod{6}.\n$$",
+      "title": "OEIS A378258 的 Hanna 模 6 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100736-A8B0-oeis-a378258-hanna-mod-six",
+  "review_scope": {
+    "boundary_cases": "Degree zero is fixed to zero and degree one to one by normalization. The residue statement starts at degree two, where the example begins with coefficient three.",
+    "correspondence": {
+      "conclusion": "A normalized solution exists. Every normalized solution has an integer coefficient at each natural degree greater than one, and neither of the two designated remainders occurs.",
+      "correspondence": "The two normalized coefficients and both equations match the local predicate. The conjunction of nonvacuity and the universal integer-witness statement matches the expanded fixed TrureTuring claim.",
+      "definitions": "FORMULA and EXAMPLE identify a(n) with the degree-n coefficient of A. The target uses rational formal series and formal substitution with zero inner constant coefficient.",
+      "hypotheses": "A has constant coefficient zero and linear coefficient one, and admits one rational series B satisfying both generating equations. The residue restriction starts at natural degree two.",
+      "reviewer": "site-review-uJ054Bs2nbHpeKlAMtUsjI5RRUnI58Kc2ORjmBWa2SU",
+      "scope": "This target covers all of COMMENTS item 2. The dyadic parity conjecture has its own goal, and the first negative index is recorded in the entry as a factual assertion.",
+      "source_statement": "OEIS A378258 COMMENTS item 2 excludes residues one and five modulo six for every index above one. NAME and FORMULA (1) give the generating equations."
+    },
+    "dependencies": "The source correspondence uses OEIS NAME, OFFSET, FORMULA (1), EXAMPLE and COMMENTS item 2. The proof cites the complete fixed modulo-six theorem with the shared IsGF definition.",
+    "domains": "A and B belong to rational formal power series, the index belongs to the natural numbers, and reduction modulo six is applied to the integer witness.",
+    "nonvacuity": "The first target conjunct requires an actual normalized solution with a simultaneous B witness, as supplied by the fixed upstream result.",
+    "preparer": "site-publication-b1f0422404884a214b650b59a3a90ab1da3fc922",
+    "reviewer": "site-review-uJ054Bs2nbHpeKlAMtUsjI5RRUnI58Kc2ORjmBWa2SU",
+    "source_sha256": "11ab1d03b010e72a68bc6d68cce69c32f02115bf08adf4730ada195aa360e28c",
+    "target_digest": "ae7eaf9ad285500286e35ef40a4f379c96d03d468bf597f4b52f0f9f3bbd7713"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A378258, COMMENTS item 2, “Conjecture: a(n) is not congruent to 1 nor 5 (mod 6) for n > 1.” NAME and FORMULA (1) give the defining equations. OFFSET and the first term in EXAMPLE give the normalization.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the residue exclusions in OEIS A378258. TrureTuring proves the full claim in D5.S1.Recurrence.Invariants.HannaA378258ModSix.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "b1f0422404884a214b650b59a3a90ab1da3fc922",
+    "sha256": "11ab1d03b010e72a68bc6d68cce69c32f02115bf08adf4730ada195aa360e28c"
+  },
+  "source_digest": "11ab1d03b010e72a68bc6d68cce69c32f02115bf08adf4730ada195aa360e28c",
+  "sources": {
+    "README.md": {
+      "sha256": "11ab1d03b010e72a68bc6d68cce69c32f02115bf08adf4730ada195aa360e28c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hannaA378258IsGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 0 ∧ PowerSeries.coeff 1 A = 1 ∧\n    ∃ B : PowerSeries ℚ, A = B + 5 * A ^ 2 ∧\n      PowerSeries.subst (A - A ^ 2) B = PowerSeries.X\n\n/-- The second conjecture under COMMENTS in OEIS A378258. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, hannaA378258IsGF A) ∧\n    ∀ A : PowerSeries ℚ, hannaA378258IsGF A → ∀ n : ℕ, 1 < n →\n      ∃ z : ℤ, PowerSeries.coeff n A = (z : ℚ) ∧ z % 6 ≠ 1 ∧ z % 6 ≠ 5\n",
+    "state": "preparing",
+    "target_digest": "ae7eaf9ad285500286e35ef40a4f379c96d03d468bf597f4b52f0f9f3bbd7713"
+  },
+  "target_id": "proposition"
+}
