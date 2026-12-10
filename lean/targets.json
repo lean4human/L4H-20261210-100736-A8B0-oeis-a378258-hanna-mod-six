@@ -24,6 +24,30 @@
           "value": "这个猜想将该隐式定义的级数在所有大于 $1$ 的下标处的系数限制在模 $6$ 的四个剩余类中。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is fixed to zero and degree one to one by normalization. The residue statement starts at degree two, where the example begins with coefficient three.",
+        "correspondence": {
+          "conclusion": "A normalized solution exists. Every normalized solution has an integer coefficient at each natural degree greater than one, and neither of the two designated remainders occurs.",
+          "correspondence": "The two normalized coefficients and both equations match the local predicate. The conjunction of nonvacuity and the universal integer-witness statement matches the expanded fixed TrureTuring claim.",
+          "definitions": "FORMULA and EXAMPLE identify a(n) with the degree-n coefficient of A. The target uses rational formal series and formal substitution with zero inner constant coefficient.",
+          "hypotheses": "A has constant coefficient zero and linear coefficient one, and admits one rational series B satisfying both generating equations. The residue restriction starts at natural degree two.",
+          "reviewer": "site-review-uJ054Bs2nbHpeKlAMtUsjI5RRUnI58Kc2ORjmBWa2SU",
+          "scope": "This target covers all of COMMENTS item 2. The dyadic parity conjecture has its own goal, and the first negative index is recorded in the entry as a factual assertion.",
+          "source_statement": "OEIS A378258 COMMENTS item 2 excludes residues one and five modulo six for every index above one. NAME and FORMULA (1) give the generating equations."
+        },
+        "dependencies": "The source correspondence uses OEIS NAME, OFFSET, FORMULA (1), EXAMPLE and COMMENTS item 2. The proof cites the complete fixed modulo-six theorem with the shared IsGF definition.",
+        "domains": "A and B belong to rational formal power series, the index belongs to the natural numbers, and reduction modulo six is applied to the integer witness.",
+        "evidence": {
+          "audit_sha256": "b2a1e08daac51e5a2ab02231dea85689dc15ff6cf3ca0d90f7d4b275ef23b4cc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90156956eb32773e5649a8b862159430498a0337c624bb0e5c15670bd71f29a4"
+        },
+        "nonvacuity": "The first target conjunct requires an actual normalized solution with a simultaneous B witness, as supplied by the fixed upstream result.",
+        "preparer": "site-publication-b1f0422404884a214b650b59a3a90ab1da3fc922",
+        "reviewer": "site-review-uJ054Bs2nbHpeKlAMtUsjI5RRUnI58Kc2ORjmBWa2SU",
+        "source_sha256": "11ab1d03b010e72a68bc6d68cce69c32f02115bf08adf4730ada195aa360e28c",
+        "target_digest": "ae7eaf9ad285500286e35ef40a4f379c96d03d468bf597f4b52f0f9f3bbd7713"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b1f0422404884a214b650b59a3a90ab1da3fc922",
         "sha256": "11ab1d03b010e72a68bc6d68cce69c32f02115bf08adf4730ada195aa360e28c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ae7eaf9ad285500286e35ef40a4f379c96d03d468bf597f4b52f0f9f3bbd7713"
     }
   }
